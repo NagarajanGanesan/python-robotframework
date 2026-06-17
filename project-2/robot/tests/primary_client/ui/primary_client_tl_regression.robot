@@ -38,3 +38,26 @@ PRIMARY_CLIENT TL Regression
             END
         END
 
+*** Keywords ***
+Launch Browser
+    [Documentation]    Fetch API credentials from DB, then open Chrome and navigate to the PRIMARY_CLIENT application.
+    Fetch API Credentials
+    Set Selenium Speed    value=0.05s
+    Open Browser          ${UI_URL}    Chrome
+    Maximize Browser Window
+
+PRIMARY_CLIENT TL Flow
+    [Documentation]    Executes the complete PRIMARY_CLIENT Term Loan UI flow for a single customer.
+    ...                Each iteration starts with a fresh login so the new customer ID
+    ...                gets a clean session.
+    [Arguments]        ${customer_id}
+    [Teardown]         UI Logout    ${customer_id}
+
+    # Step 1 – Login
+    UI Login
+
+    # Step 2 – Customer Verification
+    Customer Verification    ${customer_id}
+    Enter OTP    ${LOGIN_OTP}
+    Click Element    xpath://button[@type='submit']
+
