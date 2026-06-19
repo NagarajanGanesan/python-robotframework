@@ -61,3 +61,12 @@ PRIMARY_CLIENT TL Flow
     Enter OTP    ${LOGIN_OTP}
     Click Element    xpath://button[@type='submit']
 
+    # Step 3 – Initiate Loan Application
+    Apply TL Loan
+
+    # Step 4 – Email OTP Verification
+    Email Verification
+
+    # Step 5 – Update Loan (purpose, etc.)
+    Update Loan Application
+
