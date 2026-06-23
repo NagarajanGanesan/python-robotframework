@@ -70,3 +70,27 @@ PRIMARY_CLIENT TL Flow
     # Step 5 – Update Loan (purpose, etc.)
     Update Loan Application
 
+    # Step 6 – Bank Account Integration
+    Bank Integration
+
+    # Step 7 – CAMS: Fetch → Opt MF → Pledge
+    CAMS Fetch And OTP Verification
+    CAMS Opt Mutual Funds
+    CAMS Pledge
+
+    # Step 8 – KFintech: Fetch → Opt MF → Pledge
+    KFIN Fetch And OTP Verification
+    KFIN Opt Mutual Funds
+    KFIN Pledge
+
+    # Step 9 – Checkout & Proceed
+    Update Tenure and Interest
+
+    # Step 10 – Digital Signature & Disbursement
+    Digital Signature And Disbursement
+
+    # Step 11 - E-Mandate
+    E-Mandate
+
+    Log To Console    Term Loan Disbursed Successfully! Customer ID: ${customer_id}
+
